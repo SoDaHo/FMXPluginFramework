@@ -1,0 +1,72 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{D4E5F6A7-B8C9-4D0E-1F2A-3B4C5D6E7F8A}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\..\FMXPluginFramework.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginProvider\PluginProvider.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginConsumer\PluginConsumer.dproj">
+            <Dependencies>..\DemoPlugins\PluginProvider\PluginProvider.dproj</Dependencies>
+        </Projects>
+        <Projects Include="CustomServiceDemo.dproj">
+            <Dependencies>..\DemoPlugins\PluginProvider\PluginProvider.dproj;..\DemoPlugins\PluginConsumer\PluginConsumer.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="FMXPluginFramework">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Make">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginProvider" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginProvider\PluginProvider.dproj"/>
+    </Target>
+    <Target Name="PluginProvider:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginProvider\PluginProvider.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginProvider:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginProvider\PluginProvider.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginConsumer" DependsOnTargets="PluginProvider">
+        <MSBuild Projects="..\DemoPlugins\PluginConsumer\PluginConsumer.dproj"/>
+    </Target>
+    <Target Name="PluginConsumer:Clean" DependsOnTargets="PluginProvider:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginConsumer\PluginConsumer.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginConsumer:Make" DependsOnTargets="PluginProvider:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginConsumer\PluginConsumer.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="CustomServiceDemo" DependsOnTargets="PluginProvider;PluginConsumer">
+        <MSBuild Projects="CustomServiceDemo.dproj"/>
+    </Target>
+    <Target Name="CustomServiceDemo:Clean" DependsOnTargets="PluginProvider:Clean;PluginConsumer:Clean">
+        <MSBuild Projects="CustomServiceDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="CustomServiceDemo:Make" DependsOnTargets="PluginProvider:Make;PluginConsumer:Make">
+        <MSBuild Projects="CustomServiceDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="FMXPluginFramework;PluginProvider;PluginConsumer;CustomServiceDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="FMXPluginFramework:Clean;PluginProvider:Clean;PluginConsumer:Clean;CustomServiceDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="FMXPluginFramework:Make;PluginProvider:Make;PluginConsumer:Make;CustomServiceDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

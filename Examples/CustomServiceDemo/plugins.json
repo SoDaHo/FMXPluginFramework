@@ -1,0 +1,14 @@
+{
+  "plugins": [
+    {
+      "name": "PluginProvider",
+      "file": "PluginProvider",
+      "required": true
+    },
+    {
+      "name": "PluginConsumer",
+      "file": "PluginConsumer",
+      "required": true
+    }
+  ]
+}

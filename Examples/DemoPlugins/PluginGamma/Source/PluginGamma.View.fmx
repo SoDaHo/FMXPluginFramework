@@ -1,0 +1,50 @@
+object frmPluginGamma: TPluginGammaFrame
+  Size.Width = 320.000000000000000000
+  Size.Height = 500.000000000000000000
+  object lblTitle: TLabel
+    Align = Top
+    Size.Width = 320.000000000000000000
+    Size.Height = 30.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Gamma - Listens: gamma, broadcast'
+    StyledSettings = [Family, FontColor]
+    TextSettings.Font.Size = 14.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    TextSettings.HorzAlign = Center
+  end
+  object memLog: TMemo
+    Align = Client
+    Size.Width = 320.000000000000000000
+    Size.Height = 400.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+  end
+  object layButtons: TLayout
+    Align = Bottom
+    Size.Width = 320.000000000000000000
+    Size.Height = 70.000000000000000000
+    Size.PlatformDefault = False
+    object btnSendNext: TButton
+      Align = Top
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 4.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'To Andromeda'
+      OnClick = btnSendNextClick
+    end
+    object btnBroadcast: TButton
+      Align = Top
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 4.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Broadcast'
+      OnClick = btnBroadcastClick
+    end
+  end
+end

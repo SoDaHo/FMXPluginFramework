@@ -1,0 +1,18 @@
+package PluginConsumer;
+
+{$R *.res}
+{$DESCRIPTION 'CustomServiceDemo - DataStore Consumer Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework,
+  PluginProvider;
+
+contains
+  PluginConsumer.Main in 'Source\PluginConsumer.Main.pas',
+  PluginConsumer.View in 'Source\PluginConsumer.View.pas' {frmConsumerView: TFrame};
+
+end.

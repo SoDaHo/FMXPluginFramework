@@ -1,0 +1,51 @@
+object frmShortcutMain: TfrmShortcutMain
+  Left = 0
+  Top = 0
+  Caption = 'Shortcut Demo'
+  ClientHeight = 500
+  ClientWidth = 700
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnKeyUp = FormKeyUp
+  object layTop: TLayout
+    Align = Top
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Size.Width = 684.000000000000000000
+    Size.Height = 30.000000000000000000
+    Size.PlatformDefault = False
+    object lblHint: TLabel
+      Align = Client
+      Size.Width = 534.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Shortcuts testen: Ctrl+S, Ctrl+N (Editor) / Ctrl+F, Ctrl+G (Search)'
+      StyledSettings = [Family, FontColor]
+      TextSettings.Font.Size = 13.000000000000000000
+    end
+    object btnShortcutTable: TButton
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Size.Width = 142.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Shortcut-Tabelle'
+      OnClick = btnShortcutTableClick
+    end
+  end
+  object memLog: TMemo
+    Align = Client
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 4.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 684.000000000000000000
+    Size.Height = 460.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+  end
+end

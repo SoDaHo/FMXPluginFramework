@@ -1,0 +1,17 @@
+package DemoSettings;
+
+{$R *.res}
+{$DESCRIPTION 'Demo: Mit Settings (IPlugin + IPluginSettings)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  DemoSettings.Main in 'Source\DemoSettings.Main.pas',
+  DemoSettings.Settings.View in 'Source\DemoSettings.Settings.View.pas';
+
+end.

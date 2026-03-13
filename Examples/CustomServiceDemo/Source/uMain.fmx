@@ -1,0 +1,36 @@
+object frmCustomServiceMain: TfrmCustomServiceMain
+  Left = 0
+  Top = 0
+  Caption = 'Custom Service Demo'
+  ClientHeight = 550
+  ClientWidth = 700
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  object splitter: TSplitter
+    Align = Bottom
+    Cursor = crVSplit
+    MinSize = 80.000000000000000000
+    Size.Width = 700.000000000000000000
+    Size.Height = 5.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object layContent: TLayout
+    Align = Client
+    Size.Width = 700.000000000000000000
+    Size.Height = 395.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object memLog: TMemo
+    Align = Bottom
+    Margins.Left = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 684.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+  end
+end

@@ -1,0 +1,7 @@
+{
+  "plugins": [
+    { "name": "SignedPlugin",      "file": "SignedPlugin",      "required": false },
+    { "name": "UnsignedOptional",  "file": "UnsignedOptional",  "required": false },
+    { "name": "UnsignedRequired",  "file": "UnsignedRequired",  "required": true }
+  ]
+}

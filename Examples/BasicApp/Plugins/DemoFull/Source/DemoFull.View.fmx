@@ -1,0 +1,31 @@
+object DemoFullView: TDemoFullView
+  Size.Width = 640.000000000000000000
+  Size.Height = 480.000000000000000000
+  Size.PlatformDefault = False
+  object lblTitle: TLabel
+    Align = Top
+    Margins.Left = 24.000000000000000000
+    Margins.Top = 24.000000000000000000
+    Margins.Right = 24.000000000000000000
+    Size.Width = 592.000000000000000000
+    Size.Height = 32.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'DemoFull - Main View'
+    TextSettings.Font.Size = 22.000000000000000000
+    TextSettings.FontColor = xFF333333
+  end
+  object lblInfo: TLabel
+    Align = Top
+    Margins.Left = 24.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 24.000000000000000000
+    Size.Width = 592.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'This plugin implements IPlugin + IFrameProvider + IPluginSettings.'
+    TextSettings.Font.Size = 13.000000000000000000
+    TextSettings.FontColor = xFF888888
+  end
+end

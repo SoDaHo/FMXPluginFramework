@@ -1,0 +1,96 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{A1B2C302-D4E5-4F6A-B7C8-D9E0F1A2B3C4}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\..\FMXPluginFramework.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginAlpha\PluginAlpha.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginBeta\PluginBeta.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginGamma\PluginGamma.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginAndromeda\PluginAndromeda.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="EventBrokerDemo.dproj">
+            <Dependencies>..\DemoPlugins\PluginAlpha\PluginAlpha.dproj;..\DemoPlugins\PluginBeta\PluginBeta.dproj;..\DemoPlugins\PluginGamma\PluginGamma.dproj;..\DemoPlugins\PluginAndromeda\PluginAndromeda.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="FMXPluginFramework">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Make">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginAlpha" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginAlpha\PluginAlpha.dproj"/>
+    </Target>
+    <Target Name="PluginAlpha:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginAlpha\PluginAlpha.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginAlpha:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginAlpha\PluginAlpha.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginBeta" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginBeta\PluginBeta.dproj"/>
+    </Target>
+    <Target Name="PluginBeta:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginBeta\PluginBeta.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginBeta:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginBeta\PluginBeta.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginGamma" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginGamma\PluginGamma.dproj"/>
+    </Target>
+    <Target Name="PluginGamma:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginGamma\PluginGamma.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginGamma:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginGamma\PluginGamma.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginAndromeda" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginAndromeda\PluginAndromeda.dproj"/>
+    </Target>
+    <Target Name="PluginAndromeda:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginAndromeda\PluginAndromeda.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginAndromeda:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginAndromeda\PluginAndromeda.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="EventBrokerDemo" DependsOnTargets="PluginAlpha;PluginBeta;PluginGamma;PluginAndromeda">
+        <MSBuild Projects="EventBrokerDemo.dproj"/>
+    </Target>
+    <Target Name="EventBrokerDemo:Clean" DependsOnTargets="PluginAlpha:Clean;PluginBeta:Clean;PluginGamma:Clean;PluginAndromeda:Clean">
+        <MSBuild Projects="EventBrokerDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="EventBrokerDemo:Make" DependsOnTargets="PluginAlpha:Make;PluginBeta:Make;PluginGamma:Make;PluginAndromeda:Make">
+        <MSBuild Projects="EventBrokerDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="FMXPluginFramework;PluginAlpha;PluginBeta;PluginGamma;PluginAndromeda;EventBrokerDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="FMXPluginFramework:Clean;PluginAlpha:Clean;PluginBeta:Clean;PluginGamma:Clean;PluginAndromeda:Clean;EventBrokerDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="FMXPluginFramework:Make;PluginAlpha:Make;PluginBeta:Make;PluginGamma:Make;PluginAndromeda:Make;EventBrokerDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

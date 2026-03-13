@@ -1,0 +1,8 @@
+{
+  "plugins": [
+    { "name": "PluginAlpha", "file": "PluginAlpha", "required": false },
+    { "name": "PluginBeta", "file": "PluginBeta", "required": false },
+    { "name": "PluginGamma", "file": "PluginGamma", "required": false },
+    { "name": "PluginAndromeda", "file": "PluginAndromeda", "required": false }
+  ]
+}

@@ -1,0 +1,95 @@
+object frmConsumerView: TfrmConsumerView
+  Size.Width = 600.000000000000000000
+  Size.Height = 400.000000000000000000
+  Size.PlatformDefault = False
+  object lblTitle: TLabel
+    Align = Top
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Size.Width = 584.000000000000000000
+    Size.Height = 24.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'DataStore Consumer - Plugin-to-Plugin Communication'
+    StyledSettings = [Family, FontColor]
+    TextSettings.Font.Size = 14.000000000000000000
+  end
+  object layInput: TLayout
+    Align = Top
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Size.Width = 584.000000000000000000
+    Size.Height = 76.000000000000000000
+    Size.PlatformDefault = False
+    object edtKey: TEdit
+      TabOrder = 0
+      Position.X = 0.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 150.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TextPrompt = 'Key'
+    end
+    object edtValue: TEdit
+      TabOrder = 1
+      Position.X = 158.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      TextPrompt = 'Value'
+    end
+    object btnStore: TButton
+      TabOrder = 2
+      Position.X = 366.000000000000000000
+      Position.Y = 0.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Store'
+      OnClick = btnStoreClick
+    end
+    object btnLoad: TButton
+      TabOrder = 3
+      Position.X = 0.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Load'
+      OnClick = btnLoadClick
+    end
+    object btnShowAll: TButton
+      TabOrder = 4
+      Position.X = 108.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 130.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Show All'
+      OnClick = btnShowAllClick
+    end
+    object btnClear: TButton
+      TabOrder = 5
+      Position.X = 246.000000000000000000
+      Position.Y = 38.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Clear'
+      OnClick = btnClearClick
+    end
+  end
+  object memResult: TMemo
+    Align = Client
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 584.000000000000000000
+    Size.Height = 268.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+  end
+end

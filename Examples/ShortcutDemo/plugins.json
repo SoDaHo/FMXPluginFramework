@@ -1,0 +1,6 @@
+{
+  "plugins": [
+    { "name": "PluginEditor", "file": "PluginEditor", "required": false },
+    { "name": "PluginSearch", "file": "PluginSearch", "required": false }
+  ]
+}

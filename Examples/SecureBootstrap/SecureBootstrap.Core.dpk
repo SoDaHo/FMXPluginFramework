@@ -1,0 +1,20 @@
+package SecureBootstrap.Core;
+
+{$R *.res}
+
+{$DESCRIPTION 'SecureBootstrap Core: UI + Startup-Logik'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  SecureBootstrap.Startup in 'Source\SecureBootstrap.Startup.pas',
+  Plugin.UI.Splash in '..\..\Helpers\Plugin.UI.Splash.pas' {PluginSplash},
+  Plugin.Security in '..\..\Helpers\Plugin.Security.pas',
+  uMain in 'Source\uMain.pas' {frmSecurityMain};
+
+end.

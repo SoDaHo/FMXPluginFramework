@@ -1,0 +1,16 @@
+package DemoMenu;
+
+{$R *.res}
+{$DESCRIPTION 'Demo: Eigene Menue-Eintraege (IMenuProvider)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  DemoMenu.Main in 'Source\DemoMenu.Main.pas';
+
+end.

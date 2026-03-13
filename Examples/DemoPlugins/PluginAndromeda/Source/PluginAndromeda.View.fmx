@@ -1,0 +1,57 @@
+object frmAndromeda: TfrmAndromeda
+  Left = 0
+  Top = 0
+  Caption = 'Andromeda - Listens: andromeda, broadcast'
+  ClientHeight = 400
+  ClientWidth = 400
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  object lblTitle: TLabel
+    Align = Top
+    Size.Width = 400.000000000000000000
+    Size.Height = 30.000000000000000000
+    Size.PlatformDefault = False
+    Text = 'Andromeda (Separate Form)'
+    StyledSettings = [Family, FontColor]
+    TextSettings.Font.Size = 14.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    TextSettings.HorzAlign = Center
+  end
+  object memLog: TMemo
+    Align = Client
+    Size.Width = 400.000000000000000000
+    Size.Height = 300.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+  end
+  object layButtons: TLayout
+    Align = Bottom
+    Size.Width = 400.000000000000000000
+    Size.Height = 70.000000000000000000
+    Size.PlatformDefault = False
+    object btnSendNext: TButton
+      Align = Top
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 4.000000000000000000
+      Margins.Right = 4.000000000000000000
+      Size.Width = 392.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'To Alpha'
+      OnClick = btnSendNextClick
+    end
+    object btnBroadcast: TButton
+      Align = Top
+      Margins.Left = 4.000000000000000000
+      Margins.Top = 2.000000000000000000
+      Margins.Right = 4.000000000000000000
+      Size.Width = 392.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Broadcast'
+      OnClick = btnBroadcastClick
+    end
+  end
+end

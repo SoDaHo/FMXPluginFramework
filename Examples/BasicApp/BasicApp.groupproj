@@ -1,0 +1,108 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{F6A7B8C9-D0E1-4F2A-3B4C-5D6E7F8A9B0C}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\..\FMXPluginFramework.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Plugins\DemoEmpty\DemoEmpty.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="Plugins\DemoMenu\DemoMenu.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="Plugins\DemoFrame\DemoFrame.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="Plugins\DemoSettings\DemoSettings.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="Plugins\DemoFull\DemoFull.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="BasicApp.dproj">
+            <Dependencies>Plugins\DemoEmpty\DemoEmpty.dproj;Plugins\DemoMenu\DemoMenu.dproj;Plugins\DemoFrame\DemoFrame.dproj;Plugins\DemoSettings\DemoSettings.dproj;Plugins\DemoFull\DemoFull.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="FMXPluginFramework">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Make">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DemoEmpty" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="Plugins\DemoEmpty\DemoEmpty.dproj"/>
+    </Target>
+    <Target Name="DemoEmpty:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="Plugins\DemoEmpty\DemoEmpty.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DemoEmpty:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="Plugins\DemoEmpty\DemoEmpty.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DemoMenu" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="Plugins\DemoMenu\DemoMenu.dproj"/>
+    </Target>
+    <Target Name="DemoMenu:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="Plugins\DemoMenu\DemoMenu.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DemoMenu:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="Plugins\DemoMenu\DemoMenu.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DemoFrame" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="Plugins\DemoFrame\DemoFrame.dproj"/>
+    </Target>
+    <Target Name="DemoFrame:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="Plugins\DemoFrame\DemoFrame.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DemoFrame:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="Plugins\DemoFrame\DemoFrame.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DemoSettings" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="Plugins\DemoSettings\DemoSettings.dproj"/>
+    </Target>
+    <Target Name="DemoSettings:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="Plugins\DemoSettings\DemoSettings.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DemoSettings:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="Plugins\DemoSettings\DemoSettings.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DemoFull" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="Plugins\DemoFull\DemoFull.dproj"/>
+    </Target>
+    <Target Name="DemoFull:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="Plugins\DemoFull\DemoFull.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DemoFull:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="Plugins\DemoFull\DemoFull.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="BasicApp" DependsOnTargets="DemoEmpty;DemoMenu;DemoFrame;DemoSettings;DemoFull">
+        <MSBuild Projects="BasicApp.dproj"/>
+    </Target>
+    <Target Name="BasicApp:Clean" DependsOnTargets="DemoEmpty:Clean;DemoMenu:Clean;DemoFrame:Clean;DemoSettings:Clean;DemoFull:Clean">
+        <MSBuild Projects="BasicApp.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="BasicApp:Make" DependsOnTargets="DemoEmpty:Make;DemoMenu:Make;DemoFrame:Make;DemoSettings:Make;DemoFull:Make">
+        <MSBuild Projects="BasicApp.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="FMXPluginFramework;DemoEmpty;DemoMenu;DemoFrame;DemoSettings;DemoFull;BasicApp"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="FMXPluginFramework:Clean;DemoEmpty:Clean;DemoMenu:Clean;DemoFrame:Clean;DemoSettings:Clean;DemoFull:Clean;BasicApp:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="FMXPluginFramework:Make;DemoEmpty:Make;DemoMenu:Make;DemoFrame:Make;DemoSettings:Make;DemoFull:Make;BasicApp:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

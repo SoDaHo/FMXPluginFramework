@@ -1,0 +1,41 @@
+object frmShortcutTable: TfrmShortcutTable
+  Left = 0
+  Top = 0
+  Caption = 'Registered Shortcuts'
+  ClientHeight = 300
+  ClientWidth = 600
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnShow = FormShow
+  object grdShortcuts: TStringGrid
+    Align = Client
+    Margins.Left = 8.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 8.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 584.000000000000000000
+    Size.Height = 284.000000000000000000
+    Size.PlatformDefault = False
+    ReadOnly = True
+    RowHeight = 24.000000000000000000
+    Options = [AlternatingRowBackground, ColumnResize, Header]
+    object colShortcut: TStringColumn
+      Header = 'Shortcut'
+      Size.Width = 120.000000000000000000
+    end
+    object colPlugin: TStringColumn
+      Header = 'Plugin'
+      Size.Width = 120.000000000000000000
+    end
+    object colAction: TStringColumn
+      Header = 'Action'
+      Size.Width = 140.000000000000000000
+    end
+    object colDescription: TStringColumn
+      Header = 'Description'
+      Size.Width = 200.000000000000000000
+    end
+  end
+end

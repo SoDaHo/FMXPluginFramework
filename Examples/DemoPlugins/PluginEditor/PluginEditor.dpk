@@ -1,0 +1,16 @@
+package PluginEditor;
+
+{$R *.res}
+{$DESCRIPTION 'Shortcut Demo: Editor Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  PluginEditor.Main in 'Source\PluginEditor.Main.pas';
+
+end.

@@ -1,0 +1,78 @@
+object frmEventBrokerMain: TfrmEventBrokerMain
+  Left = 0
+  Top = 0
+  Caption = 'EventBroker Demo'
+  ClientHeight = 600
+  ClientWidth = 1000
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  object pnlToolbar: TPanel
+    Align = Top
+    Size.Width = 1000.000000000000000000
+    Size.Height = 50.000000000000000000
+    Size.PlatformDefault = False
+    object btnAlpha: TButton
+      Position.X = 10.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'An Alpha'
+      OnClick = btnAlphaClick
+    end
+    object btnBeta: TButton
+      Position.X = 118.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'An Beta'
+      OnClick = btnBetaClick
+    end
+    object btnGamma: TButton
+      Position.X = 226.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'An Gamma'
+      OnClick = btnGammaClick
+    end
+    object btnAndromeda: TButton
+      Position.X = 334.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 120.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'An Andromeda'
+      OnClick = btnAndromedaClick
+    end
+    object btnOpenAndromeda: TButton
+      Position.X = 462.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 140.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Open Andromeda'
+      OnClick = btnOpenAndromedaClick
+    end
+    object btnBroadcast: TButton
+      Position.X = 620.000000000000000000
+      Position.Y = 10.000000000000000000
+      Size.Width = 100.000000000000000000
+      Size.Height = 30.000000000000000000
+      Size.PlatformDefault = False
+      Text = 'Broadcast'
+      OnClick = btnBroadcastClick
+    end
+  end
+  object layContent: TLayout
+    Align = Client
+    Size.Width = 1000.000000000000000000
+    Size.Height = 550.000000000000000000
+    Size.PlatformDefault = False
+  end
+end

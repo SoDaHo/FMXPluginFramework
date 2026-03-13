@@ -1,0 +1,16 @@
+package DemoEmpty;
+
+{$R *.res}
+{$DESCRIPTION 'Demo: Nur Logik (IPlugin)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  DemoEmpty.Main in 'Source\DemoEmpty.Main.pas';
+
+end.

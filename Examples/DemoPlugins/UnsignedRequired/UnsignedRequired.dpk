@@ -1,0 +1,16 @@
+package UnsignedRequired;
+
+{$R *.res}
+{$DESCRIPTION 'Security Demo: Unsigniertes required Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  UnsignedRequired.Main in 'Source\UnsignedRequired.Main.pas';
+
+end.

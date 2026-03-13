@@ -1,0 +1,59 @@
+object PluginMainForm: TPluginMainForm
+  Left = 0
+  Top = 0
+  Caption = 'Plugin Application'
+  ClientHeight = 700
+  ClientWidth = 1100
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  DesignerMasterStyle = 0
+  object layContent: TLayout
+    Align = Client
+    Margins.Bottom = 28.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 0
+  end
+  object pnlStatus: TPanel
+    Align = Bottom
+    Position.Y = 672.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    object lblStatus: TLabel
+      Align = Client
+      Margins.Left = 8.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Size.Width = 1084.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, Style, FontColor]
+      TextSettings.Font.Size = 12.000000000000000000
+    end
+  end
+  object MainMenu: TMainMenu
+    object mnuFile: TMenuItem
+      Text = 'File'
+      object mnuFileExit: TMenuItem
+        Text = 'Exit'
+        OnClick = mnuFileExitClick
+      end
+    end
+    object mnuView: TMenuItem
+      Text = 'View'
+    end
+    object mnuExtras: TMenuItem
+      Text = 'Tools'
+      object mnuSettings: TMenuItem
+        Text = 'Settings'
+        OnClick = mnuSettingsClick
+      end
+    end
+  end
+end

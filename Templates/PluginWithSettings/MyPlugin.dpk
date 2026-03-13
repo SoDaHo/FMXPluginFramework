@@ -1,0 +1,17 @@
+package MyPlugin;
+
+{$R *.res}
+{$DESCRIPTION 'MyPlugin — Mit Settings (IPlugin + IPluginSettings)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  MyPlugin.Main in 'Source\MyPlugin.Main.pas',
+  MyPlugin.Settings.View in 'Source\MyPlugin.Settings.View.pas';
+
+end.

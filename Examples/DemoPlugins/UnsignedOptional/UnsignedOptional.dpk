@@ -1,0 +1,16 @@
+package UnsignedOptional;
+
+{$R *.res}
+{$DESCRIPTION 'Security Demo: Unsigniertes optionales Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  UnsignedOptional.Main in 'Source\UnsignedOptional.Main.pas';
+
+end.

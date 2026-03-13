@@ -1,0 +1,17 @@
+package PluginAndromeda;
+
+{$R *.res}
+{$DESCRIPTION 'EventBroker Demo: Plugin Andromeda'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  PluginAndromeda.Main in 'Source\PluginAndromeda.Main.pas',
+  PluginAndromeda.View in 'Source\PluginAndromeda.View.pas' {frmAndromeda};
+
+end.

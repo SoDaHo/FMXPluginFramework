@@ -1,0 +1,17 @@
+package PluginBeta;
+
+{$R *.res}
+{$DESCRIPTION 'EventBroker Demo: Plugin Beta'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  PluginBeta.Main in 'Source\PluginBeta.Main.pas',
+  PluginBeta.View in 'Source\PluginBeta.View.pas' {frmPluginBeta: TFrame};
+
+end.

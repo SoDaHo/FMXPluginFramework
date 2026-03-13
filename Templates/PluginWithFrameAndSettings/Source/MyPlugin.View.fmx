@@ -1,0 +1,15 @@
+object MyPluginFrame: TMyPluginFrame
+  Size.Width = 640.000000000000000000
+  Size.Height = 480.000000000000000000
+  Size.PlatformDefault = False
+  object lblPlaceholder: TLabel
+    Align = Center
+    Size.Width = 200.000000000000000000
+    Size.Height = 24.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'MyPlugin - Hauptansicht'
+    TextSettings.Font.Size = 16.000000000000000000
+    TextSettings.HorzAlign = Center
+  end
+end

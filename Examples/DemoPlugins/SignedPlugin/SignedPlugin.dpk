@@ -1,0 +1,16 @@
+package SignedPlugin;
+
+{$R *.res}
+{$DESCRIPTION 'Security Demo: Signiertes Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  SignedPlugin.Main in 'Source\SignedPlugin.Main.pas';
+
+end.

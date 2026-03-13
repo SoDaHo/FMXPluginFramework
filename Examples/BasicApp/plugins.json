@@ -1,0 +1,9 @@
+{
+  "plugins": [
+    { "name": "DemoEmpty", "file": "DemoEmpty", "required": false },
+    { "name": "DemoMenu", "file": "DemoMenu", "required": false },
+    { "name": "DemoFrame", "file": "DemoFrame", "required": false },
+    { "name": "DemoSettings", "file": "DemoSettings", "required": false },
+    { "name": "DemoFull", "file": "DemoFull", "required": false }
+  ]
+}

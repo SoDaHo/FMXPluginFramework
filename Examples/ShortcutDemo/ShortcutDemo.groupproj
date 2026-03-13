@@ -1,0 +1,72 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{B1C2D302-E4F5-4A6B-C7D8-E9F0A1B2C3D4}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\..\FMXPluginFramework.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginEditor\PluginEditor.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\PluginSearch\PluginSearch.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="ShortcutDemo.dproj">
+            <Dependencies>..\DemoPlugins\PluginEditor\PluginEditor.dproj;..\DemoPlugins\PluginSearch\PluginSearch.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="FMXPluginFramework">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Make">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginEditor" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginEditor\PluginEditor.dproj"/>
+    </Target>
+    <Target Name="PluginEditor:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginEditor\PluginEditor.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginEditor:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginEditor\PluginEditor.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="PluginSearch" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\PluginSearch\PluginSearch.dproj"/>
+    </Target>
+    <Target Name="PluginSearch:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\PluginSearch\PluginSearch.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="PluginSearch:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\PluginSearch\PluginSearch.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="ShortcutDemo" DependsOnTargets="PluginEditor;PluginSearch">
+        <MSBuild Projects="ShortcutDemo.dproj"/>
+    </Target>
+    <Target Name="ShortcutDemo:Clean" DependsOnTargets="PluginEditor:Clean;PluginSearch:Clean">
+        <MSBuild Projects="ShortcutDemo.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="ShortcutDemo:Make" DependsOnTargets="PluginEditor:Make;PluginSearch:Make">
+        <MSBuild Projects="ShortcutDemo.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="FMXPluginFramework;PluginEditor;PluginSearch;ShortcutDemo"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="FMXPluginFramework:Clean;PluginEditor:Clean;PluginSearch:Clean;ShortcutDemo:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="FMXPluginFramework:Make;PluginEditor:Make;PluginSearch:Make;ShortcutDemo:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

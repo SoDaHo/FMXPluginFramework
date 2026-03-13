@@ -1,0 +1,96 @@
+object AppSplash: TAppSplash
+  Left = 0
+  Top = 0
+  BorderStyle = None
+  ClientHeight = 400
+  ClientWidth = 650
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  Fill.Color = xFF1A1A2E
+  Fill.Kind = Solid
+  object layHeader: TLayout
+    Align = Top
+    Size.Width = 650.000000000000000000
+    Size.Height = 90.000000000000000000
+    Size.PlatformDefault = False
+    object rectLogo: TRectangle
+      Position.X = 32.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 50.000000000000000000
+      Size.Height = 50.000000000000000000
+      Size.PlatformDefault = False
+      Fill.Color = xFF3A3A5E
+      Fill.Kind = Solid
+      Stroke.Color = xFF5A5A8E
+      XRadius = 8.000000000000000000
+      YRadius = 8.000000000000000000
+    end
+    object lblAppName: TLabel
+      Position.X = 96.000000000000000000
+      Position.Y = 20.000000000000000000
+      Size.Width = 400.000000000000000000
+      Size.Height = 42.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = []
+      Text = 'MyApp'
+      TextSettings.Font.Size = 32.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFFFFFFFF
+    end
+    object lblVersion: TLabel
+      Position.X = 96.000000000000000000
+      Position.Y = 62.000000000000000000
+      Size.Width = 200.000000000000000000
+      Size.Height = 18.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = []
+      Text = 'Version 1.0.0'
+      TextSettings.Font.Size = 12.000000000000000000
+      TextSettings.FontColor = xFF8888AA
+    end
+  end
+  object layPluginList: TLayout
+    Align = Client
+    Margins.Left = 32.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 32.000000000000000000
+    Margins.Bottom = 8.000000000000000000
+    Size.Width = 586.000000000000000000
+    Size.Height = 222.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object rectStatus: TRectangle
+    Align = Bottom
+    Fill.Color = xFF8B0000
+    Fill.Kind = Solid
+    Size.Width = 650.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    Stroke.Kind = None
+    object lblStatus: TLabel
+      Align = Client
+      Margins.Left = 20.000000000000000000
+      Margins.Right = 20.000000000000000000
+      Size.Width = 610.000000000000000000
+      Size.Height = 44.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = []
+      Text = 'Starte...'
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFFFFFFFF
+    end
+  end
+  object lblCopyright: TLabel
+    Align = Bottom
+    Size.Width = 650.000000000000000000
+    Size.Height = 36.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = []
+    Text = 'FMX Plugin Framework'
+    TextSettings.Font.Size = 11.000000000000000000
+    TextSettings.FontColor = xFF6A6A8E
+    TextSettings.HorzAlign = Center
+  end
+end

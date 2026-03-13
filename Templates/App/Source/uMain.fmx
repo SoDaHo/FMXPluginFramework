@@ -1,0 +1,49 @@
+object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  Caption = 'MyApp'
+  ClientHeight = 700
+  ClientWidth = 1100
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  object layContent: TLayout
+    Align = Client
+    Size.Width = 880.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object pnlStatus: TPanel
+    Align = Bottom
+    Position.Y = 672.000000000000000000
+    Size.Width = 1100.000000000000000000
+    Size.Height = 28.000000000000000000
+    Size.PlatformDefault = False
+    object lblStatus: TLabel
+      Align = Client
+      Margins.Left = 8.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Size.Width = 1084.000000000000000000
+      Size.Height = 28.000000000000000000
+      Size.PlatformDefault = False
+      StyledSettings = [Family, Style, FontColor]
+      TextSettings.Font.Size = 12.000000000000000000
+    end
+  end
+  object mvNavigation: TMultiView
+    Mode = Panel
+    Size.Width = 220.000000000000000000
+    Size.Height = 672.000000000000000000
+    Size.PlatformDefault = False
+    TargetControl = layContent
+    object lbNavigation: TListBox
+      Align = Client
+      Size.Width = 220.000000000000000000
+      Size.Height = 672.000000000000000000
+      Size.PlatformDefault = False
+      OnItemClick = lbNavigationItemClick
+    end
+  end
+end

@@ -1,0 +1,17 @@
+package PluginGamma;
+
+{$R *.res}
+{$DESCRIPTION 'EventBroker Demo: Plugin Gamma'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  PluginGamma.Main in 'Source\PluginGamma.Main.pas',
+  PluginGamma.View in 'Source\PluginGamma.View.pas' {frmPluginGamma: TFrame};
+
+end.

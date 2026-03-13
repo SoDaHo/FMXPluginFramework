@@ -1,0 +1,18 @@
+package DemoFull;
+
+{$R *.res}
+{$DESCRIPTION 'Demo: Volles Paket (IPlugin + IFrameProvider + IPluginSettings)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  DemoFull.Main in 'Source\DemoFull.Main.pas',
+  DemoFull.View in 'Source\DemoFull.View.pas',
+  DemoFull.Settings.View in 'Source\DemoFull.Settings.View.pas';
+
+end.

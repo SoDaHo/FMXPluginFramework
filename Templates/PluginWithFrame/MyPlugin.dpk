@@ -1,0 +1,17 @@
+package MyPlugin;
+
+{$R *.res}
+{$DESCRIPTION 'MyPlugin — Mit UI-Frame (IPlugin + IFrameProvider)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  MyPlugin.Main in 'Source\MyPlugin.Main.pas',
+  MyPlugin.View in 'Source\MyPlugin.View.pas';
+
+end.

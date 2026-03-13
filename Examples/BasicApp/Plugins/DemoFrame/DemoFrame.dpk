@@ -1,0 +1,17 @@
+package DemoFrame;
+
+{$R *.res}
+{$DESCRIPTION 'Demo: Mit UI-Frame (IPlugin + IFrameProvider)'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  DemoFrame.Main in 'Source\DemoFrame.Main.pas',
+  DemoFrame.View in 'Source\DemoFrame.View.pas';
+
+end.

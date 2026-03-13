@@ -1,0 +1,16 @@
+package PluginProvider;
+
+{$R *.res}
+{$DESCRIPTION 'CustomServiceDemo - DataStore Provider Plugin'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  FMXPluginFramework;
+
+contains
+  CustomService.Intf in 'Source\CustomService.Intf.pas',
+  PluginProvider.Main in 'Source\PluginProvider.Main.pas';
+
+end.

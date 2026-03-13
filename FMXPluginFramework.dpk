@@ -1,0 +1,20 @@
+﻿package FMXPluginFramework;
+
+{$R *.res}
+{$DESCRIPTION 'FMXPluginFramework - Headless BPL-based Plugin Framework for Delphi FMX'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx;
+
+contains
+  Plugin.Interfaces in 'Source\Plugin.Interfaces.pas',
+  Plugin.ServiceRegistry in 'Source\Plugin.ServiceRegistry.pas',
+  Plugin.Loader in 'Source\Plugin.Loader.pas',
+  Plugin.Logger in 'Source\Plugin.Logger.pas',
+  Plugin.EventBroker in 'Source\Plugin.EventBroker.pas',
+  Plugin.ShortcutRegistry in 'Source\Plugin.ShortcutRegistry.pas';
+
+end.

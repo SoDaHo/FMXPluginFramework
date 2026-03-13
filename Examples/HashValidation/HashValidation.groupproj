@@ -1,0 +1,84 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{B2C3D4E5-F6A7-4B8C-9D0E-1F2A3B4C5D6E}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="..\..\FMXPluginFramework.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="..\DemoPlugins\SignedPlugin\SignedPlugin.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\UnsignedOptional\UnsignedOptional.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="..\DemoPlugins\UnsignedRequired\UnsignedRequired.dproj">
+            <Dependencies>..\..\FMXPluginFramework.dproj</Dependencies>
+        </Projects>
+        <Projects Include="HashValidationApp.dproj">
+            <Dependencies>..\DemoPlugins\SignedPlugin\SignedPlugin.dproj;..\DemoPlugins\UnsignedOptional\UnsignedOptional.dproj;..\DemoPlugins\UnsignedRequired\UnsignedRequired.dproj</Dependencies>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="FMXPluginFramework">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="FMXPluginFramework:Make">
+        <MSBuild Projects="..\..\FMXPluginFramework.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="SignedPlugin" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\SignedPlugin\SignedPlugin.dproj"/>
+    </Target>
+    <Target Name="SignedPlugin:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\SignedPlugin\SignedPlugin.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="SignedPlugin:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\SignedPlugin\SignedPlugin.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="UnsignedOptional" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\UnsignedOptional\UnsignedOptional.dproj"/>
+    </Target>
+    <Target Name="UnsignedOptional:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\UnsignedOptional\UnsignedOptional.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="UnsignedOptional:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\UnsignedOptional\UnsignedOptional.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="UnsignedRequired" DependsOnTargets="FMXPluginFramework">
+        <MSBuild Projects="..\DemoPlugins\UnsignedRequired\UnsignedRequired.dproj"/>
+    </Target>
+    <Target Name="UnsignedRequired:Clean" DependsOnTargets="FMXPluginFramework:Clean">
+        <MSBuild Projects="..\DemoPlugins\UnsignedRequired\UnsignedRequired.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="UnsignedRequired:Make" DependsOnTargets="FMXPluginFramework:Make">
+        <MSBuild Projects="..\DemoPlugins\UnsignedRequired\UnsignedRequired.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="HashValidationApp" DependsOnTargets="SignedPlugin;UnsignedOptional;UnsignedRequired">
+        <MSBuild Projects="HashValidationApp.dproj"/>
+    </Target>
+    <Target Name="HashValidationApp:Clean" DependsOnTargets="SignedPlugin:Clean;UnsignedOptional:Clean;UnsignedRequired:Clean">
+        <MSBuild Projects="HashValidationApp.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="HashValidationApp:Make" DependsOnTargets="SignedPlugin:Make;UnsignedOptional:Make;UnsignedRequired:Make">
+        <MSBuild Projects="HashValidationApp.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="FMXPluginFramework;SignedPlugin;UnsignedOptional;UnsignedRequired;HashValidationApp"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="FMXPluginFramework:Clean;SignedPlugin:Clean;UnsignedOptional:Clean;UnsignedRequired:Clean;HashValidationApp:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="FMXPluginFramework:Make;SignedPlugin:Make;UnsignedOptional:Make;UnsignedRequired:Make;HashValidationApp:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

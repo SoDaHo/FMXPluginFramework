@@ -1,0 +1,64 @@
+object PluginSplash: TPluginSplash
+  Left = 0
+  Top = 0
+  BorderStyle = None
+  ClientHeight = 260
+  ClientWidth = 480
+  Position = ScreenCenter
+  FormFactor.Width = 320
+  FormFactor.Height = 480
+  FormFactor.Devices = [Desktop]
+  Fill.Color = xFF1E1E2E
+  Fill.Kind = Solid
+  object lblAppName: TLabel
+    Align = Top
+    Margins.Left = 24.000000000000000000
+    Margins.Top = 60.000000000000000000
+    Margins.Right = 24.000000000000000000
+    Size.Width = 432.000000000000000000
+    Size.Height = 40.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'My Application'
+    TextSettings.Font.Size = 28.000000000000000000
+    TextSettings.FontColor = xFFFFFFFF
+    TextSettings.HorzAlign = Center
+  end
+  object lblVersion: TLabel
+    Align = Top
+    Margins.Left = 24.000000000000000000
+    Margins.Right = 24.000000000000000000
+    Size.Width = 432.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'Version 1.0.0'
+    TextSettings.Font.Size = 12.000000000000000000
+    TextSettings.FontColor = xFF888888
+    TextSettings.HorzAlign = Center
+  end
+  object pbProgress: TProgressBar
+    Align = Top
+    Margins.Left = 60.000000000000000000
+    Margins.Top = 36.000000000000000000
+    Margins.Right = 60.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 16.000000000000000000
+    Size.PlatformDefault = False
+    Max = 100.000000000000000000
+  end
+  object lblStatus: TLabel
+    Align = Top
+    Margins.Left = 24.000000000000000000
+    Margins.Top = 8.000000000000000000
+    Margins.Right = 24.000000000000000000
+    Size.Width = 432.000000000000000000
+    Size.Height = 20.000000000000000000
+    Size.PlatformDefault = False
+    StyledSettings = [Family, Style, Other]
+    Text = 'Starte...'
+    TextSettings.Font.Size = 12.000000000000000000
+    TextSettings.FontColor = xFF888888
+    TextSettings.HorzAlign = Center
+  end
+end

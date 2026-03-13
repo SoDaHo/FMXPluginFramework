@@ -1,0 +1,17 @@
+package PluginAlpha;
+
+{$R *.res}
+{$DESCRIPTION 'EventBroker Demo: Plugin Alpha'}
+{$RUNONLY}
+{$IMPLICITBUILD ON}
+
+requires
+  rtl,
+  fmx,
+  FMXPluginFramework;
+
+contains
+  PluginAlpha.Main in 'Source\PluginAlpha.Main.pas',
+  PluginAlpha.View in 'Source\PluginAlpha.View.pas' {frmPluginAlpha: TFrame};
+
+end.
