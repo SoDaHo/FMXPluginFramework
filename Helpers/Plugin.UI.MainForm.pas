@@ -151,7 +151,7 @@ begin
     for P in Plugins do
       if Supports(P, IFrameProvider, FP) then
       begin
-        ShowFrame(FP.GetEditorFrame(Self));
+        ShowFrame(FP.GetFrame(Self));
         Break;
       end;
 
@@ -196,7 +196,7 @@ begin
     begin
       if Current = Idx then
       begin
-        ShowFrame(FP.GetEditorFrame(Self));
+        ShowFrame(FP.GetFrame(Self));
         Exit;
       end;
       Inc(Current);

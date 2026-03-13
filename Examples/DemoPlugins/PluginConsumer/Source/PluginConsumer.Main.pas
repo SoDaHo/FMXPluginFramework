@@ -20,7 +20,7 @@ type
     procedure Initialize;
     procedure Finalize;
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
   end;
 
 implementation
@@ -71,7 +71,7 @@ begin
   Result := 'DataStore Consumer';
 end;
 
-function TPluginConsumer.GetEditorFrame(AOwner: TComponent): TFrame;
+function TPluginConsumer.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FFrame = nil then
     FFrame := TfrmConsumerView.Create(AOwner);

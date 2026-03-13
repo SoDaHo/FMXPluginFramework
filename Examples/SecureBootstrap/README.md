@@ -82,6 +82,5 @@ Plugin tampered -> OnValidateModule fails  -> Skip/Exception
 
 - **Windows only**: WinVerifyTrust is a Windows API. On other platforms, `VerifyAuthenticode` always returns `True`.
 - **Only active in Release**: `{$IFDEF RELEASE}` -- in Debug the core checks are skipped (plugin checks via OnValidateModule still run).
-- **TOCTOU**: There is a short time window between `VerifyAuthenticode` and `LoadPackage`. An attacker with write access to the file system could theoretically swap the BPL after verification.
 - **No cert pinning**: Only checks whether a valid signature exists, not from whom. Any trusted certificate is accepted.
 - **Manifest is unsigned**: The `plugins.json` with SHA256 hashes is not cryptographically protected itself. For production: sign the manifest or use server-side validation.

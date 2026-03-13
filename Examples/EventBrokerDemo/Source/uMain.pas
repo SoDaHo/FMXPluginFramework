@@ -64,7 +64,7 @@ begin
     if not Supports(P, IFrameProvider, FP) then
       Continue;
 
-    Frame := FP.GetEditorFrame(layContent);
+    Frame := FP.GetFrame(layContent);
     Frame.Parent := layContent;
     Frame.Width := FrameWidth;
 

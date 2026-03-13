@@ -83,7 +83,7 @@ begin
   begin
     if Supports(P, IFrameProvider, FP) then
     begin
-      Frame := FP.GetEditorFrame(Self);
+      Frame := FP.GetFrame(Self);
       Frame.Parent := layContent;
       Frame.Align := TAlignLayout.Client;
       Break;

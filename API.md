@@ -100,24 +100,24 @@ Plugin provides a TFrame for the host to display.
 IFrameProvider = interface
   ['{1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D}']
   function GetDisplayName: string;
-  function GetEditorFrame(AOwner: TComponent): TFrame;
+  function GetFrame(AOwner: TComponent): TFrame;
 end;
 ```
 
 | Method | Purpose |
 |---|---|
 | `GetDisplayName` | Text for View menu / tab |
-| `GetEditorFrame` | Returns the plugin's main frame |
+| `GetFrame` | Returns the plugin's main frame |
 
-**Frame caching is mandatory.** `GetEditorFrame` will be called multiple times (menu clicks, navigation). Return the same instance to avoid "duplicate component name" errors:
+**Frame caching is mandatory.** `GetFrame` will be called multiple times (menu clicks, navigation). Return the same instance to avoid "duplicate component name" errors:
 
 ```pascal
 private
   FFrame: TFrame;
 public
-  function GetEditorFrame(AOwner: TComponent): TFrame;
+  function GetFrame(AOwner: TComponent): TFrame;
 
-function TMyPlugin.GetEditorFrame(AOwner: TComponent): TFrame;
+function TMyPlugin.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FFrame = nil then
     FFrame := TMyFrame.Create(AOwner);
@@ -156,7 +156,7 @@ end;
 
 function TDashboardPlugin.GetStartupFrame(AOwner: TComponent): TFrame;
 begin
-  Result := GetEditorFrame(AOwner);  // same frame, or a dedicated startup frame
+  Result := GetFrame(AOwner);  // same frame, or a dedicated startup frame
 end;
 ```
 

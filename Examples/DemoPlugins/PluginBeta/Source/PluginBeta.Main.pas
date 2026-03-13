@@ -20,7 +20,7 @@ type
     procedure Initialize;
     procedure Finalize;
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
   end;
 
 implementation
@@ -91,7 +91,7 @@ begin
   Result := 'Beta';
 end;
 
-function TPluginBeta.GetEditorFrame(AOwner: TComponent): TFrame;
+function TPluginBeta.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FFrame = nil then
     FFrame := TPluginBetaFrame.Create(AOwner);

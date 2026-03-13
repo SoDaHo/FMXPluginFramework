@@ -25,7 +25,7 @@ type
   IFrameProvider = interface
     ['{1A2B3C4D-5E6F-4A7B-8C9D-0E1F2A3B4C5D}']
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
   end;
 
   /// Plugin liefert Settings-Seiten für die Host-App

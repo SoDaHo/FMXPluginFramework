@@ -30,7 +30,7 @@ type
 
     { IFrameProvider }
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
   end;
 
 implementation
@@ -93,7 +93,7 @@ begin
   Result := 'My Plugin';
 end;
 
-function TMyPlugin.GetEditorFrame(AOwner: TComponent): TFrame;
+function TMyPlugin.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FEditorFrame = nil then
     FEditorFrame := TMyPluginFrame.Create(AOwner);

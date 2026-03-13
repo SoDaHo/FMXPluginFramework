@@ -22,7 +22,7 @@ type
 
     { IFrameProvider }
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
   end;
 
 implementation
@@ -72,7 +72,7 @@ begin
   Result := 'Demo Frame';
 end;
 
-function TDemoFramePlugin.GetEditorFrame(AOwner: TComponent): TFrame;
+function TDemoFramePlugin.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FEditorFrame = nil then
     FEditorFrame := TDemoFrameView.Create(AOwner);

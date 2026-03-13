@@ -23,7 +23,7 @@ type
 
     { IFrameProvider }
     function GetDisplayName: string;
-    function GetEditorFrame(AOwner: TComponent): TFrame;
+    function GetFrame(AOwner: TComponent): TFrame;
 
     { IPluginSettings }
     function GetSettingsCount: Integer;
@@ -81,7 +81,7 @@ begin
   Result := 'Demo Full';
 end;
 
-function TDemoFullPlugin.GetEditorFrame(AOwner: TComponent): TFrame;
+function TDemoFullPlugin.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FEditorFrame = nil then
     FEditorFrame := TDemoFullView.Create(AOwner);

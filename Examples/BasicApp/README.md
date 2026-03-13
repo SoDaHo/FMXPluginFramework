@@ -68,14 +68,14 @@ Plugin provides a TFrame that the host displays in its content area.
 ```pascal
 IFrameProvider = interface
   function GetDisplayName: string;
-  function GetEditorFrame(AOwner: TComponent): TFrame;
+  function GetFrame(AOwner: TComponent): TFrame;
 end;
 ```
 
 **Important:** Cache the frame instance! Creating a new frame on every call causes "component name already exists" errors.
 
 ```pascal
-function TMyPlugin.GetEditorFrame(AOwner: TComponent): TFrame;
+function TMyPlugin.GetFrame(AOwner: TComponent): TFrame;
 begin
   if FEditorFrame = nil then
     FEditorFrame := TMyFrame.Create(AOwner);
@@ -144,7 +144,7 @@ var Nav: INavigationHost;
 begin
   Nav := TServiceRegistry.Instance.GetService<INavigationHost>;
   if Assigned(Nav) then
-    Nav.ShowFrame(GetEditorFrame(Application.MainForm));
+    Nav.ShowFrame(GetFrame(Application.MainForm));
 end;
 ```
 

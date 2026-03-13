@@ -91,7 +91,7 @@ begin
   if FrameCount > 0 then
   begin
     lbNavigation.ItemIndex := 0;
-    ShowFrame(FFrameProviders[0].GetEditorFrame(Self));
+    ShowFrame(FFrameProviders[0].GetFrame(Self));
   end;
 end;
 
@@ -102,7 +102,7 @@ var
 begin
   Idx := Item.Tag;
   if (Idx >= 0) and (Idx < Length(FFrameProviders)) then
-    ShowFrame(FFrameProviders[Idx].GetEditorFrame(Self));
+    ShowFrame(FFrameProviders[Idx].GetFrame(Self));
 end;
 
 procedure TfrmMain.ShowFrame(AFrame: TFrame);

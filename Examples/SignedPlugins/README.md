@@ -62,7 +62,6 @@ SignedPluginsApp.exe
 
 - **Framework is loaded BEFORE the app**: Since `FMXPluginFramework` is in `DCC_UsePackage`, the OS loader loads the framework BPL before the EXE even starts. A tampered framework would not be detected.
 - **Only plugin BPLs are checked**: The EXE and the framework itself are not validated.
-- **Validation only at load time**: There is a short time window between validation and the actual `LoadPackage` (TOCTOU).
 
 The Authenticode check can be extended with hash-based checks using `Plugin.Manifest` (from `Helpers/`). `TManifestValidator` verifies SHA256 hashes against `plugins.json` and can be used directly as an `OnValidateModule` callback.
 
