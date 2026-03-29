@@ -597,12 +597,14 @@ Reads `plugins.json` and loads BPL files. Defined in `Plugin.Loader.pas`.
 
 ```pascal
 TBPLLoader = class
-  constructor Create; overload;                     // Uses ExtractFilePath(ParamStr(0))
-  constructor Create(const ABinPath: string); overload;
+  constructor Create; overload;                              // exe dir, plugins.json
+  constructor Create(const ABinPath: string); overload;      // custom dir, plugins.json
+  constructor Create(const ABinPath, ADefaultFileName: string); overload; // custom dir + filename
 
-  procedure LoadAll; overload;                      // Loads BinPath/plugins.json
-  procedure LoadAll(const APluginsJsonPath: string); overload;
-  procedure UnloadAll;                              // Unloads in reverse order
+  procedure LoadAll; overload;                               // Loads BinPath/DefaultFileName
+  procedure LoadAll(const APluginsJsonPath: string); overload; // Loads from file
+  procedure LoadFromString(const AJsonContent: string);      // Loads from JSON string
+  procedure UnloadAll;                                       // Unloads in reverse order
 
   property OnProgress: TLoadProgressEvent;          // Splash progress
   property OnValidateModule: TValidateModuleEvent;  // Pre-load validation
@@ -629,6 +631,35 @@ You can also separate the JSON location from the BPL path:
 Loader := TBPLLoader.Create('C:\App\Modules');
 Loader.LoadAll('C:\App\Config\plugins.json');  // JSON from Config, BPLs from Modules
 ```
+
+**Custom default filename:** Override the default `plugins.json` filename via the 2-parameter constructor:
+
+```pascal
+Loader := TBPLLoader.Create(ModulesPath, 'modules.json');
+Loader.LoadAll;  // reads ModulesPath/modules.json instead of plugins.json
+```
+
+**Load from string:** Skip the file entirely and pass JSON content directly (e.g., from an API response):
+
+```pascal
+Loader := TBPLLoader.Create(ModulesPath);
+Loader.LoadFromString(ApiResponseJson);  // no file needed
+```
+
+**Per-plugin path override:** Each entry in the JSON can specify a `path` relative to `BinPath`. If omitted, BPLs are loaded from `BinPath` directly (backwards-compatible):
+
+```json
+{
+  "plugins": [
+    { "name": "Core", "file": "CorePlugin", "required": true },
+    { "name": "Dashboard", "file": "DashboardPlugin", "required": false, "path": "Dashboard/1.0.0" }
+  ]
+}
+```
+
+With `BinPath = 'C:\App\Modules'`:
+- `CorePlugin` loads from `C:\App\Modules\CorePlugin.bpl`
+- `DashboardPlugin` loads from `C:\App\Modules\Dashboard\1.0.0\DashboardPlugin.bpl`
 
 **Required vs optional:** If `required: true` in plugins.json and loading fails, `LoadAll` raises an exception. If `required: false`, the plugin is skipped and `OnModuleSkipped` is called.
 

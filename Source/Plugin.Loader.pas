@@ -21,18 +21,22 @@ type
   private
     FLoadedPackages: TList<HMODULE>;
     FBinPath: string;
+    FDefaultFileName: string;
     FOnProgress: TLoadProgressEvent;
     FOnValidateModule: TValidateModuleEvent;
     FOnModuleSkipped: TModuleSkippedEvent;
     procedure DoProgress(const AName: string; ACurrent, ATotal: Integer);
     procedure DoModuleSkipped(const AName, AReason: string);
+    procedure DoLoadPlugins(const AJsonContent: string);
   public
     constructor Create; overload;
     constructor Create(const ABinPath: string); overload;
+    constructor Create(const ABinPath, ADefaultFileName: string); overload;
     destructor Destroy; override;
 
     procedure LoadAll; overload;
     procedure LoadAll(const APluginsJsonPath: string); overload;
+    procedure LoadFromString(const AJsonContent: string);
     procedure UnloadAll;
 
     property OnProgress: TLoadProgressEvent read FOnProgress write FOnProgress;
@@ -53,8 +57,14 @@ end;
 
 constructor TBPLLoader.Create(const ABinPath: string);
 begin
+  Create(ABinPath, 'plugins.json');
+end;
+
+constructor TBPLLoader.Create(const ABinPath, ADefaultFileName: string);
+begin
   inherited Create;
   FBinPath := ABinPath;
+  FDefaultFileName := ADefaultFileName;
   FLoadedPackages := TList<HMODULE>.Create;
 end;
 
@@ -78,33 +88,44 @@ end;
 
 procedure TBPLLoader.LoadAll;
 begin
-  LoadAll(TPath.Combine(FBinPath, 'plugins.json'));
+  LoadAll(TPath.Combine(FBinPath, FDefaultFileName));
 end;
 
 procedure TBPLLoader.LoadAll(const APluginsJsonPath: string);
 var
   JsonText: string;
+begin
+  if not TFile.Exists(APluginsJsonPath) then
+    raise EFileNotFoundException.CreateFmt(
+      'Plugin list not found: %s', [APluginsJsonPath]);
+
+  JsonText := TFile.ReadAllText(APluginsJsonPath, TEncoding.UTF8);
+  DoLoadPlugins(JsonText);
+end;
+
+procedure TBPLLoader.LoadFromString(const AJsonContent: string);
+begin
+  DoLoadPlugins(AJsonContent);
+end;
+
+procedure TBPLLoader.DoLoadPlugins(const AJsonContent: string);
+var
   JsonObj: TJSONObject;
   PluginsArr: TJSONArray;
   Entry: TJSONValue;
-  PluginName, FileName, BPLPath: string;
+  PluginName, FileName, PluginPath, BasePath, BPLPath: string;
   Required: Boolean;
   Handle: HMODULE;
   I, Total: Integer;
 begin
-  if not TFile.Exists(APluginsJsonPath) then
-    raise EFileNotFoundException.CreateFmt(
-      'plugins.json not found: %s', [APluginsJsonPath]);
-
-  JsonText := TFile.ReadAllText(APluginsJsonPath, TEncoding.UTF8);
   JsonObj := nil;
   try
-    JsonObj := TJSONObject.ParseJSONValue(JsonText) as TJSONObject;
+    JsonObj := TJSONObject.ParseJSONValue(AJsonContent) as TJSONObject;
     if JsonObj = nil then
-      raise Exception.CreateFmt('Invalid JSON in %s', [APluginsJsonPath]);
+      raise Exception.Create('Invalid JSON in plugin list');
     PluginsArr := JsonObj.GetValue<TJSONArray>('plugins');
     if PluginsArr = nil then
-      raise Exception.CreateFmt('Missing "plugins" array in %s', [APluginsJsonPath]);
+      raise Exception.Create('Missing "plugins" array in plugin list');
     Total := PluginsArr.Count;
 
     for I := 0 to Total - 1 do
@@ -114,10 +135,18 @@ begin
       FileName := Entry.GetValue<string>('file');
       Required := Entry.GetValue<Boolean>('required');
 
+      // Optional per-plugin path override (default: FBinPath)
+      PluginPath := '';
+      Entry.TryGetValue<string>('path', PluginPath);
+      if PluginPath <> '' then
+        BasePath := TPath.Combine(FBinPath, PluginPath)
+      else
+        BasePath := FBinPath;
+
       {$IF NOT (DEFINED(MSWINDOWS) OR DEFINED(MACOS) OR DEFINED(LINUX))}
         {$MESSAGE ERROR 'Unsupported platform — add BPL naming convention here'}
       {$ENDIF}
-      BPLPath := TPath.Combine(FBinPath,
+      BPLPath := TPath.Combine(BasePath,
         {$IFDEF MSWINDOWS}FileName + '.bpl'{$ENDIF}
         {$IFDEF MACOS}'bpl' + FileName + '.dylib'{$ENDIF}
         {$IFDEF LINUX}'bpl' + FileName + '.so'{$ENDIF});
